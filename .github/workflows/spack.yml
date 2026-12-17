@@ -1,16 +1,7 @@
-# This is a basic workflow to help you get started with Actions
 name: SEACAS Spack build
-
-# Controls when the action will run. Triggers the workflow on push
-on:
-  push:
-    branches:
-    - master
-
-concurrency:  
-  group: ${{ github.workflow}}-${{ github.head_ref }}  
+concurrency:
+  group: ${{ github.workflow}}-${{ github.head_ref }}
   cancel-in-progress: true
-
 jobs:
   build:
     runs-on: ubuntu-22.04
@@ -18,15 +9,27 @@ jobs:
     - name: Set up Spack
       uses: spack/setup-spack@v2
       with:
-        ref: develop      # Spack version (examples: develop, releases/v0.21)
-        buildcache: true  # Configure oci://ghcr.io/spack/github-actions-buildcache
-        color: true       # Force color output (SPACK_COLOR=always)
-        path: spack       # Where to clone Spack
-    - run: |
-       spack external find
-       spack compiler find
-       spack spec seacas@master~mpi
-       spack install seacas@master~mpi
-       spack find
-       # spack spec seacas+mpi
-       # spack install seacas+mpi
+        ref: develop
+        buildcache: true
+        color: true
+        path: spack
+    - run: 'spack external find
+
+        spack compiler find
+
+        spack spec seacas@master~mpi
+
+        spack install seacas@master~mpi
+
+        spack find
+
+        # spack spec seacas+mpi
+
+        # spack install seacas+mpi
+
+        '
+'on':
+  push:
+    branches:
+    - master
+  workflow_dispatch: null
